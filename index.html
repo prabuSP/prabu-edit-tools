@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prabu Conversion Tool - Ultimate Premium Client-Side Document & PDF Suite</title>
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Lucide Icons (UMD build for browser) -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- Mammoth.js for DOCX to HTML Parsing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+
+  <!-- Html2pdf.js (bundles jsPDF and html2canvas) for high-quality HTML to PDF rendering -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <!-- PDF.js for reading/rendering/extracting PDF files client-side -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+
+  <!-- PDF-Lib for modifying/compiling PDF documents client-side -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+  <!-- HTML-DOCX-JS for generating native .docx Word files from structured HTML -->
+  <script src="https://unpkg.com/html-docx-js@0.3.1/dist/html-docx.js"></script>
+</head>
+
+<body>
+
+  <!-- Background Glows -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="logo-container">
+      <div class="logo-icon">
+        <i data-lucide="layers"></i>
+      </div>
+      <span class="logo-text">Prabu Conversion Tool</span>
+    </div>
+
+    <nav>
+      <ul class="nav-links">
+        <li class="nav-item active" data-target="dashboard-view">
+          <a href="#dashboard">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item" data-target="word-to-pdf-view">
+          <a href="#word-to-pdf">
+            <i data-lucide="file-text"></i>
+            <span>Word to PDF</span>
+          </a>
+        </li>
+        <li class="nav-item" data-target="pdf-to-word-view">
+          <a href="#pdf-to-word">
+            <i data-lucide="file-output"></i>
+            <span>PDF to Word</span>
+          </a>
+        </li>
+        <li class="nav-item" data-target="image-compressor-view">
+          <a href="#image-compressor">
+            <i data-lucide="image"></i>
+            <span>Image Compressor</span>
+          </a>
+        </li>
+        <li class="nav-item" data-target="pdf-editor-view">
+          <a href="#pdf-editor">
+            <i data-lucide="file-signature"></i>
+            <span>PDF Editor & Organizer</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="privacy-badge">
+        <i data-lucide="shield-check"></i>
+        <span>100% Client-Side Secure</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main View Container -->
+  <div class="main-shell">
+    <header>
+      <div class="header-title-section">
+        <h1 id="header-main-title">Prabu Conversion Tool Dashboard</h1>
+        <p id="header-subtitle">Your private offline-first document assistant</p>
+      </div>
+      <div class="system-status">
+        <div class="status-dot"></div>
+        <span>Local Processing Only</span>
+      </div>
+    </header>
+
+    <main class="content-wrapper">
+
+      <!-- ====================================================================
+           1. DASHBOARD OVERVIEW VIEW
+           ==================================================================== -->
+      <section id="dashboard-view" class="view-section active">
+        <div class="dashboard-hero">
+          <h2>Ultimate Document Suite</h2>
+          <p>Optimize, convert, and edit your documents and images without sending them to external servers. All
+            operations happen securely inside your browser.</p>
+        </div>
+
+        <div class="tools-grid">
+          <div class="tool-card card-purple" data-target="word-to-pdf-view">
+            <div class="tool-card-icon">
+              <i data-lucide="file-text"></i>
+            </div>
+            <h3>Word to PDF</h3>
+            <p>Convert Microsoft Word (.docx) files into printable PDF documents in seconds, complete with responsive
+              visual rendering previews.</p>
+            <div class="tool-card-arrow">
+              <span>Launch Tool</span>
+              <i data-lucide="arrow-right"></i>
+            </div>
+          </div>
+
+          <div class="tool-card card-cyan" data-target="pdf-to-word-view">
+            <div class="tool-card-icon">
+              <i data-lucide="file-output"></i>
+            </div>
+            <h3>PDF to Word</h3>
+            <p>Extract high-fidelity formatted text and layout structures from PDF files and download them as fully
+              editable Microsoft Word documents.</p>
+            <div class="tool-card-arrow">
+              <span>Launch Tool</span>
+              <i data-lucide="arrow-right"></i>
+            </div>
+          </div>
+
+          <div class="tool-card card-rose" data-target="image-compressor-view">
+            <div class="tool-card-icon">
+              <i data-lucide="image"></i>
+            </div>
+            <h3>Image Compressor</h3>
+            <p>Minimize image sizes by up to 90% without compromising visual quality, complete with interactive
+              real-time slider controls and split previews.</p>
+            <div class="tool-card-arrow">
+              <span>Launch Tool</span>
+              <i data-lucide="arrow-right"></i>
+            </div>
+          </div>
+
+          <div class="tool-card card-orange" data-target="pdf-editor-view">
+            <div class="tool-card-icon">
+              <i data-lucide="file-signature"></i>
+            </div>
+            <h3>PDF Editor & Organizer</h3>
+            <p>Reorder, rotate, or delete PDF pages via drag-and-drop. Overlay text details, draw digital signatures,
+              and highlight items interactively.</p>
+            <div class="tool-card-arrow">
+              <span>Launch Tool</span>
+              <i data-lucide="arrow-right"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           2. WORD TO PDF VIEW
+           ==================================================================== -->
+      <section id="word-to-pdf-view" class="view-section">
+        <div class="tool-container">
+
+          <!-- Dropzone Uploader -->
+          <div class="uploader-box" id="w2p-uploader">
+            <div class="uploader-icon">
+              <i data-lucide="upload-cloud"></i>
+            </div>
+            <h3>Upload your Microsoft Word Document</h3>
+            <p>Supports .docx files up to 25MB</p>
+            <button class="btn-upload">Choose Word File</button>
+            <input type="file" id="w2p-file-input" class="file-input" accept=".docx">
+          </div>
+
+          <!-- Active Workspace -->
+          <div class="workspace-active" id="w2p-workspace">
+            <div class="workspace-header">
+              <div class="loaded-file-info">
+                <div class="file-info-icon">
+                  <i data-lucide="file-text"></i>
+                </div>
+                <div class="file-info-text">
+                  <h4 id="w2p-filename">document.docx</h4>
+                  <p id="w2p-filesize">0 KB</p>
+                </div>
+              </div>
+              <button class="btn-reset" id="w2p-reset-btn">Upload Another</button>
+            </div>
+
+            <!-- Preview Sheet Scroll -->
+            <div class="document-container-scroll">
+              <div class="word-preview-sheet" id="w2p-preview-sheet">
+                <!-- Word HTML Contents Rendered Dynamically Here -->
+              </div>
+            </div>
+
+            <!-- Operations bar -->
+            <div class="action-bar">
+              <button class="btn-primary" id="w2p-convert-btn">
+                <i data-lucide="file-down"></i>
+                <span>Convert & Download PDF</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           3. PDF TO WORD VIEW
+           ==================================================================== -->
+      <section id="pdf-to-word-view" class="view-section">
+        <div class="tool-container">
+
+          <!-- Dropzone Uploader -->
+          <div class="uploader-box" id="p2w-uploader">
+            <div class="uploader-icon">
+              <i data-lucide="upload-cloud"></i>
+            </div>
+            <h3>Upload your PDF Document</h3>
+            <p>Supports .pdf files up to 50MB</p>
+            <button class="btn-upload">Choose PDF File</button>
+            <input type="file" id="p2w-file-input" class="file-input" accept=".pdf">
+          </div>
+
+          <!-- Active Workspace -->
+          <div class="workspace-active" id="p2w-workspace">
+            <div class="workspace-header">
+              <div class="loaded-file-info">
+                <div class="file-info-icon">
+                  <i data-lucide="file-output"></i>
+                </div>
+                <div class="file-info-text">
+                  <h4 id="p2w-filename">document.pdf</h4>
+                  <p id="p2w-filesize">0 KB</p>
+                </div>
+              </div>
+              <button class="btn-reset" id="p2w-reset-btn">Upload Another</button>
+            </div>
+
+            <!-- Progress Indicator Layout -->
+            <div class="conversion-progress-box" id="p2w-progress-container">
+              <div class="progress-circular" style="--progress-val: 0" id="p2w-circular-progress">
+                <span class="progress-val-text" id="p2w-progress-val-text">0%</span>
+              </div>
+              <div class="progress-details" id="p2w-progress-status">Analyzing PDF structure...</div>
+              <div class="progress-subtext">Converting text elements client-side, do not close the tab.</div>
+            </div>
+
+            <!-- Post Conversion Actions -->
+            <div class="action-bar" id="p2w-action-container" style="display: none;">
+              <button class="btn-primary" id="p2w-download-btn">
+                <i data-lucide="file-down"></i>
+                <span>Download Word Document (.doc)</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           4. IMAGE COMPRESSOR VIEW
+           ==================================================================== -->
+      <section id="image-compressor-view" class="view-section">
+        <div class="tool-container">
+
+          <!-- Dropzone Uploader -->
+          <div class="uploader-box" id="img-uploader">
+            <div class="uploader-icon">
+              <i data-lucide="upload-cloud"></i>
+            </div>
+            <h3>Upload your Image File</h3>
+            <p>Supports .jpg, .jpeg, .png, .webp, and .gif</p>
+            <button class="btn-upload">Choose Image</button>
+            <input type="file" id="img-file-input" class="file-input" accept="image/*">
+          </div>
+
+          <!-- Active Workspace -->
+          <div class="workspace-active" id="img-workspace">
+            <div class="workspace-header">
+              <div class="loaded-file-info">
+                <div class="file-info-icon" style="color: var(--accent-rose)">
+                  <i data-lucide="image"></i>
+                </div>
+                <div class="file-info-text">
+                  <h4 id="img-filename">image.jpg</h4>
+                  <p id="img-filesize">0 KB</p>
+                </div>
+              </div>
+              <button class="btn-reset" id="img-reset-btn">Upload Another</button>
+            </div>
+
+            <!-- Main Compressor Controls Grid -->
+            <div class="controls-grid">
+
+              <!-- Left Side: Interactive Side-by-Side Comparison -->
+              <div class="split-viewer">
+                <div class="viewer-card">
+                  <div class="viewer-label">
+                    <span>Original View</span>
+                    <span class="badge" id="img-orig-badge">0 KB</span>
+                  </div>
+                  <div class="viewer-display">
+                    <img id="img-preview-original" src="" alt="Original visual uploader">
+                  </div>
+                </div>
+
+                <div class="viewer-card">
+                  <div class="viewer-label">
+                    <span>Compressed Preview</span>
+                    <span class="badge" id="img-comp-badge" style="color: var(--accent-success)">0 KB</span>
+                  </div>
+                  <div class="viewer-display">
+                    <img id="img-preview-compressed" src="" alt="Compressed visual details">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Side: Compression Parameter Controls -->
+              <div class="control-panel">
+                <h3>Compression Settings</h3>
+
+                <div class="control-group">
+                  <label for="img-quality-range">Image Quality</label>
+                  <div class="slider-wrapper">
+                    <input type="range" id="img-quality-range" min="5" max="100" value="70">
+                    <span class="slider-val" id="img-quality-val">70%</span>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label for="img-scale-range">Resize Scale</label>
+                  <div class="slider-wrapper">
+                    <input type="range" id="img-scale-range" min="10" max="100" value="100">
+                    <span class="slider-val" id="img-scale-val">100%</span>
+                  </div>
+                </div>
+
+                <div class="compression-stats">
+                  <div class="stat-row">
+                    <span class="stat-label">Original File:</span>
+                    <span class="stat-value" id="stats-orig-size">0 KB</span>
+                  </div>
+                  <div class="stat-row">
+                    <span class="stat-label">Compressed File:</span>
+                    <span class="stat-value" id="stats-comp-size">0 KB</span>
+                  </div>
+                  <div class="savings-highlight">
+                    <span>Storage Saved:</span>
+                    <span id="stats-savings-pct">0%</span>
+                  </div>
+                </div>
+
+                <div class="action-bar" style="margin-top: 1.5rem; justify-content: center;">
+                  <button class="btn-primary" id="img-download-btn" style="width: 100%;">
+                    <i data-lucide="download"></i>
+                    <span>Download Compressed Image</span>
+                  </button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           5. PDF EDITOR & ORGANIZER VIEW
+           ==================================================================== -->
+      <section id="pdf-editor-view" class="view-section">
+        <div class="tool-container">
+
+          <!-- Dropzone Uploader -->
+          <div class="uploader-box" id="pdf-uploader">
+            <div class="uploader-icon">
+              <i data-lucide="upload-cloud"></i>
+            </div>
+            <h3>Upload the PDF Document to Edit</h3>
+            <p>Supports fully customizable multi-page PDF documents</p>
+            <button class="btn-upload">Choose PDF File</button>
+            <input type="file" id="pdf-file-input" class="file-input" accept=".pdf">
+          </div>
+
+          <!-- Active Workspace -->
+          <div class="workspace-active" id="pdf-workspace">
+            <div class="workspace-header" style="margin-bottom: 1.5rem;">
+              <div class="loaded-file-info">
+                <div class="file-info-icon" style="color: var(--accent-warning)">
+                  <i data-lucide="file-signature"></i>
+                </div>
+                <div class="file-info-text">
+                  <h4 id="pdf-filename">document.pdf</h4>
+                  <p id="pdf-filesize">0 KB</p>
+                </div>
+              </div>
+              <div style="display: flex; gap: 1rem;">
+                <button class="btn-reset" id="pdf-reset-btn">Upload Another</button>
+                <button class="btn-primary" id="pdf-export-btn">
+                  <i data-lucide="download"></i>
+                  <span>Compile & Export PDF</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Editor Grid Layout -->
+            <div class="editor-layout">
+
+              <!-- Left Tool panel options -->
+              <aside class="editor-sidebar">
+                <div class="editor-toolbox-section">
+                  <h4>Workspace Mode</h4>
+                  <div class="editor-tool-group">
+                    <button class="editor-btn-tool active" id="btn-mode-organize">
+                      <i data-lucide="grid"></i>
+                      <span>Page Organizer</span>
+                    </button>
+                    <button class="editor-btn-tool" id="btn-mode-edit">
+                      <i data-lucide="pencil-line"></i>
+                      <span>Visual Annotator</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Contextual Drawing / Signature options -->
+                <div class="editor-toolbox-section" id="toolbox-annotations" style="display: none;">
+                  <h4>Add Annotations</h4>
+                  <div class="editor-tool-group" style="margin-bottom: 1rem;">
+                    <button class="editor-btn-tool" id="btn-tool-text">
+                      <i data-lucide="type"></i>
+                      <span>Custom Text</span>
+                    </button>
+                    <button class="editor-btn-tool" id="btn-tool-signature">
+                      <i data-lucide="pen-tool"></i>
+                      <span>Signature Pen</span>
+                    </button>
+                    <button class="editor-btn-tool" id="btn-tool-highlight">
+                      <i data-lucide="highlighter"></i>
+                      <span>Highlight Pen</span>
+                    </button>
+                    <button class="editor-btn-tool" id="btn-tool-shape">
+                      <i data-lucide="square"></i>
+                      <span>Draw Block</span>
+                    </button>
+                    <button class="editor-btn-tool" id="btn-tool-image">
+                      <i data-lucide="image-plus"></i>
+                      <span>Insert Image</span>
+                    </button>
+                  </div>
+                  
+                  <div style="margin-bottom: 1rem;">
+                    <button class="btn-reset" id="btn-tool-clear" style="width: 100%; border: 1px solid var(--accent-danger); color: var(--accent-danger); background: transparent; padding: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: 0.85rem;">
+                      <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                      <span>Clear Page Annotations</span>
+                    </button>
+                  </div>
+
+                  <h4 style="margin-top: 1rem; display: none;" id="lbl-pen-controls">Brush Controls</h4>
+                  <div class="editor-tool-group" id="drawing-brush-controls"
+                    style="display: none; gap: 0.75rem; padding: 0.5rem 0;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                      <span style="font-size: 0.8rem; color: var(--text-muted);">Brush Size</span>
+                      <input type="range" id="brush-size-slider" min="1" max="15" value="3" style="width: 100px;">
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem; justify-content: space-between;">
+                      <div class="brush-color-btn" data-color="#000000"
+                        style="background: #000000; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; border: 2px solid white;">
+                      </div>
+                      <div class="brush-color-btn" data-color="#ff0000"
+                        style="background: #ff0000; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; border: 2px solid transparent;">
+                      </div>
+                      <div class="brush-color-btn" data-color="#0000ff"
+                        style="background: #0000ff; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; border: 2px solid transparent;">
+                      </div>
+                      <div class="brush-color-btn" data-color="#00ff00"
+                        style="background: #00ff00; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; border: 2px solid transparent;">
+                      </div>
+                      <div class="brush-color-btn" data-color="#ffff00"
+                        style="background: #ffff00; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; border: 2px solid transparent;">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Page Manager Action Info -->
+                <div class="editor-toolbox-section" id="toolbox-organizer-info">
+                  <h4>Instructions</h4>
+                  <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">
+                    <i data-lucide="info"
+                      style="display:inline-block; width:12px; height:12px; margin-right: 4px; vertical-align:middle;"></i>
+                    Drag cards to re-arrange pages. Use the rotate icon to pivot 90° or trash icon to remove a page.
+                  </p>
+                </div>
+              </aside>
+
+              <!-- Central Canvas Work Area -->
+              <div class="editor-workspace" id="editor-workspace-area">
+
+                <!-- View A: Page Organizer Grid (Active initially) -->
+                <div class="pages-organizer-grid" id="editor-organizer-view">
+                  <!-- Generated page cards with mini canvas renders placed dynamically -->
+                </div>
+
+                <!-- View B: Page Annotator Workspace (Hidden initially) -->
+                <div class="pages-canvas-list" id="editor-annotator-view" style="display: none;">
+                  <!-- PDF full scale pages rendered as stack here -->
+                </div>
+                
+                <!-- Hidden inputs for Editor tools -->
+                <input type="file" id="pdf-image-insert-input" accept="image/png, image/jpeg" style="display: none;">
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification Wrapper -->
+  <div class="toast-container" id="toast-wrapper"></div>
+
+  <!-- Main JavaScript Modules -->
+  <script src="app.js"></script>
+  <script src="js/word-to-pdf.js"></script>
+  <script src="js/pdf-to-word.js"></script>
+  <script src="js/image-compressor.js"></script>
+  <script src="js/pdf-editor.js"></script>
+</body>
+
+</html>

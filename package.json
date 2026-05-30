@@ -1,0 +1,19 @@
+{
+  "name": "prabu-conversion-tool",
+  "version": "1.0.0",
+  "description": "Premium secure client-side document and PDF suite",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y http-server -p 3000",
+    "start": "npx -y http-server -p 3000"
+  },
+  "keywords": [
+    "pdf-editor",
+    "word-to-pdf",
+    "pdf-to-word",
+    "image-compressor",
+    "client-side"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}
